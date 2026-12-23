@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Y20 Vision Summit 2.0</title>
+<meta name="description" content="Y20 Vision Summit 2.0, a Model United Nations at Central India Academy, Dewas, 17-18 April 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  try { if (!sessionStorage.getItem("y20-intro-seen")) document.documentElement.classList.add("intro-on"); } catch (e) {}
+</script>
+<style>
+  :root {
+    --navy-deep: #0B192C;
+    --navy: #10233B;
+    --blue: #1F4E8C;
+    --blue-bright: #2F6FBF;
+    --sky: #7FB2EA;
+    --mist: #C9DCF2;
+    --paper: #F6F4EF;
+    --white: #FFFFFF;
+    --ink: #0B192C;
+    --text: #EAF1FA;
+    --soft: #B9CBE3;
+    --hair: rgba(127, 178, 234, 0.22);
+    --display: "Oswald", "Arial Narrow", sans-serif;
+    --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; background: #0B192C; color: var(--text); font-family: var(--body); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: var(--sky); }
+  a:focus-visible, button:focus-visible, li[tabindex]:focus-visible { outline: 2px solid var(--sky); outline-offset: 4px; }
+  p { margin: 0 0 1rem; }
+  h1, h2, h3 { margin: 0; }
+  .wrap { width: min(1140px, 90%); margin: 0 auto; }
+
+  /* ===== Immersive background (sky gradient, mandala, boteh, stars, waves) ===== */
+  .bg-sky { position: fixed; inset: 0; z-index: -4; background: #0B192C; transition: background 0.2s linear; }
+  .bg-stars { position: fixed; inset: 0; z-index: -3; opacity: 0.5; background-image:
+      radial-gradient(1.2px 1.2px at 12% 18%, #ffffff 50%, transparent 51%),
+      radial-gradient(1px 1px at 28% 62%, #cfe2ff 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 46% 9%, #ffffff 50%, transparent 51%),
+      radial-gradient(1px 1px at 63% 42%, #bcd6f5 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 78% 24%, #ffffff 50%, transparent 51%),
+      radial-gradient(1px 1px at 90% 70%, #cfe2ff 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 35% 84%, #ffffff 50%, transparent 51%),
+      radial-gradient(1px 1px at 6% 92%, #bcd6f5 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 71% 88%, #ffffff 50%, transparent 51%); }
+  .bg-mandala { position: fixed; left: 50%; top: 50%; width: min(980px, 150vw); aspect-ratio: 1; z-index: -2; transform: translate(-50%, -50%) rotate(calc(var(--p, 0) * 200deg)); opacity: 0.18; pointer-events: none; }
+  .bg-mandala svg { width: 100%; height: 100%; display: block; }
+  .bg-boteh { position: fixed; inset: 0; z-index: -2; opacity: 0.06; pointer-events: none; background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%25237FB2EA' stroke-width='1.4'%3E%3Cpath d='M35 35 C55 10 85 22 78 48 C72 70 42 66 40 46 C39 34 46 30 50 38'/%3E%3Cpath d='M105 105 C125 80 115 55 95 65 C78 74 90 96 105 105' transform='rotate%28180 105 105%29'/%3E%3C/g%3E%3Cg fill='%25237FB2EA'%3E%3Ccircle cx='70' cy='70' r='2'/%3E%3Ccircle cx='12' cy='12' r='1.5'/%3E%3Ccircle cx='128' cy='128' r='1.5'/%3E%3C/g%3E%3C/svg%3E"); background-size: 140px 140px; }
+  .bg-waves { position: fixed; left: 0; bottom: 0; width: 200%; height: 120px; z-index: -1; opacity: 0.14; pointer-events: none; animation: drift 26s linear infinite; }
+  .bg-waves svg { width: 100%; height: 100%; display: block; }
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ===== Top bar: no box, just a soft fade into the page ===== */
+  .topbar { position: sticky; top: 0; z-index: 50; background: linear-gradient(180deg, rgba(11, 25, 44, 0.92), rgba(11, 25, 44, 0)); padding-top: env(safe-area-inset-top, 0px); }
+  .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+  .brand img { height: 50px; width: auto; }
+  .topbar ul { display: flex; align-items: center; gap: 2.2rem; list-style: none; margin: 0; padding: 0; }
+  .topbar ul a { color: var(--text); text-decoration: none; font-size: 15px; font-weight: 500; letter-spacing: 0.02em; opacity: 0.85; transition: opacity 0.2s ease, color 0.2s ease; }
+  .topbar ul a:hover { opacity: 1; color: var(--sky); }
+  .topbar .reg { background: var(--paper); color: var(--navy-deep) !important; opacity: 1 !important; padding: 0.55rem 1.1rem; font-weight: 600 !important; }
+  .topbar .reg:hover { background: var(--mist); color: var(--navy-deep) !important; }
+  .menu-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; background: transparent; color: var(--text); border: none; cursor: pointer; }
+
+  /* ===== Hero ===== */
+  .hero { position: relative; padding: 110px 0 120px; }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 5rem; align-items: center; }
+  .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(3.2rem, 7.4vw, 6.4rem); line-height: 0.92; text-transform: uppercase; color: var(--paper); margin-bottom: 1.3rem; letter-spacing: 0.005em; }
+  .hero h1 span { display: block; color: var(--sky); }
+  .hero .sub { font-size: 1.2rem; color: var(--soft); margin-bottom: 2.6rem; }
+  .facts { margin: 0 0 2.6rem; max-width: 520px; }
+  .facts div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 0.8rem 0; border-top: 1px solid var(--hair); }
+  .facts div:last-child { border-bottom: 1px solid var(--hair); }
+  .facts dt { color: var(--sky); font-size: 15px; }
+  .facts dd { margin: 0; color: var(--paper); font-weight: 500; }
+  .countdown { display: flex; gap: 2.4rem; margin-bottom: 2.6rem; }
+  .countdown div { min-width: 0; }
+  .countdown b { display: block; font-family: var(--display); font-weight: 500; font-size: 3rem; line-height: 1; color: var(--paper); font-variant-numeric: tabular-nums; }
+  .countdown small { font-size: 13px; color: var(--sky); letter-spacing: 0.04em; }
+  .actions { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .btn { display: inline-block; font-family: var(--display); font-weight: 600; font-size: 1.1rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; padding: 0.95rem 1.8rem; transition: background-color 0.2s ease, color 0.2s ease; }
+  .btn-light { background: var(--paper); color: var(--navy-deep); }
+  .btn-light:hover { background: var(--mist); }
+  .btn-outline { color: var(--paper); padding: 0.4rem 0; border-bottom: 1px solid var(--sky); }
+  .btn-outline:hover { color: var(--sky); }
+
+  .hero-art { position: relative; isolation: isolate; }
+  .hero-art::before { content: ""; position: absolute; inset: -70px; z-index: -1; background: radial-gradient(closest-side, rgba(127, 178, 234, 0.26), transparent 72%); }
+  .hero-logo { position: relative; }
+  .hero-logo img { width: 100%; height: auto; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.35)); }
+  .stamp { position: absolute; top: -26px; right: 2%; transform: rotate(7deg); font-family: var(--display); font-weight: 600; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--sky); z-index: 2; }
+
+  /* ===== Ticker: thin lines, no fill ===== */
+  .ticker { overflow: hidden; white-space: nowrap; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+  .ticker-track { display: inline-flex; gap: 2.2rem; padding: 0.8rem 0; animation: tick 38s linear infinite; font-family: var(--display); font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sky); }
+  .ticker-track span::after { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--sky); margin-left: 2.2rem; transform: rotate(45deg); vertical-align: middle; opacity: 0.7; }
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ===== Sections: no boxes, joined by fading hairlines ===== */
+  section { position: relative; padding: 120px 0; background: none; }
+  section + section::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: min(1040px, 86%); height: 1px; background: linear-gradient(90deg, transparent, rgba(127, 178, 234, 0.45), transparent); }
+  h2 { font-family: var(--display); font-weight: 600; font-size: clamp(2.4rem, 4.8vw, 3.6rem); line-height: 1.02; text-transform: uppercase; color: var(--paper); margin-bottom: 1.1rem; }
+  .lede { max-width: 62ch; color: var(--soft); font-size: 1.1rem; margin-bottom: 3rem; }
+  h3 { font-family: var(--display); font-weight: 500; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--paper); margin-bottom: 0.5rem; }
+  .split { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 5rem; align-items: start; }
+  .split p { color: var(--soft); }
+  .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 2rem; }
+  .fig { padding: 0; }
+  .fig b { display: block; font-family: var(--display); font-weight: 500; font-size: 3.2rem; line-height: 1; color: var(--sky); }
+  .fig span { color: var(--soft); font-size: 15px; }
+
+  /* What is MUN */
+  .steps { list-style: none; padding: 0; margin: 0 0 4rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4rem; counter-reset: step; }
+  .steps li { counter-increment: step; padding-top: 1.2rem; border-top: 1px solid var(--sky); }
+  .steps li::before { content: "0" counter(step); display: block; font-family: var(--display); font-weight: 500; font-size: 2rem; line-height: 1; color: var(--sky); margin-bottom: 0.9rem; }
+  .steps h3 { font-size: 1.3rem; }
+  .steps p { color: var(--soft); font-size: 15.5px; margin: 0; }
+  .terms-title { font-size: 1.5rem; margin-bottom: 1.2rem; }
+  .terms { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; margin: 0; }
+  .terms > div { padding: 1.1rem 0; border-bottom: 1px solid var(--hair); }
+  .terms dt { font-weight: 600; color: var(--paper); }
+  .terms dd { margin: 0.2rem 0 0; color: var(--soft); font-size: 15.5px; }
+
+  /* Gallery: photos sit directly on the background */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .gallery img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .gallery img:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+
+  /* Founder */
+  .founder { display: grid; grid-template-columns: 1fr 1fr; gap: 5.5rem; align-items: center; }
+  .founder-photo { margin: 0; overflow: hidden; }
+  .founder-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; transform: scale(1.6); transform-origin: 50% 16%; }
+  .founder .role { font-family: var(--display); font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sky); margin-bottom: 1.4rem; }
+  .founder p { color: var(--soft); }
+
+  /* Dates */
+  .dates { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .date-block { padding-top: 1rem; border-top: 2px solid var(--sky); }
+  .date-block .num { font-family: var(--display); font-weight: 600; font-size: 8.5rem; line-height: 0.85; color: var(--sky); }
+  .date-block .month { font-family: var(--display); font-size: 1.6rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--paper); margin: 1rem 0 0.4rem; }
+  .date-block p { color: var(--soft); margin: 0; }
+
+  /* Committees: open rows, no cards */
+  .committee-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+  .committee { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.35rem 0; border-bottom: 1px solid var(--hair); cursor: pointer; transition: padding-left 0.25s ease; }
+  .committee h3 { margin: 0; font-size: 1.5rem; transition: color 0.2s ease; }
+  .committee .code { font-size: 14px; color: var(--sky); white-space: nowrap; }
+  .committee:hover { padding-left: 14px; }
+  .committee:hover h3 { color: var(--sky); }
+
+  /* Venue */
+  .venue { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .venue .place { font-family: var(--display); font-size: 2rem; text-transform: uppercase; color: var(--sky); margin-bottom: 0.4rem; }
+  .venue img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .venue .muted { color: var(--soft); }
+
+  /* Join: a plain line of text and one button */
+  .band-section { padding: 110px 0; }
+  .band { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .band h2 { margin-bottom: 0.4rem; }
+  .band p { margin: 0; color: var(--soft); max-width: 56ch; }
+
+  /* Footer */
+  footer { padding: 70px 0 calc(50px + env(safe-area-inset-bottom, 0px)); color: var(--soft); font-size: 15px; border-top: 1px solid var(--hair); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 2rem; }
+  footer img { height: 56px; width: auto; margin-bottom: 0.8rem; }
+  footer a { color: var(--paper); text-decoration: none; }
+  footer a:hover { color: var(--sky); text-decoration: underline; text-underline-offset: 4px; }
+  footer .links a { display: block; margin-bottom: 0.45rem; }
+
+  /* Committee window: the only solid surface, kept readable */
+  .cmt-dialog { background: var(--paper); color: var(--ink); border: none; border-radius: 0; width: min(740px, 94vw); max-height: 90vh; padding: 0; }
+  .cmt-dialog::backdrop { background: rgba(11, 25, 44, 0.78); backdrop-filter: blur(3px); }
+  .cmt-inner { position: relative; padding: 2.4rem; overflow-y: auto; max-height: 90vh; }
+  .cmt-close { position: absolute; top: 1rem; right: 1rem; width: 42px; height: 42px; background: var(--navy-deep); color: var(--white); border: none; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+  .cmt-close:hover { background: var(--blue); }
+  .cmt-kicker { font-size: 15px; font-weight: 600; color: var(--blue); margin: 0 0 0.4rem; }
+  .cmt-title { font-family: var(--display); font-weight: 600; font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1.02; text-transform: uppercase; color: var(--navy-deep); margin: 0 0 1.4rem; padding-right: 3rem; }
+  .cmt-photo { display: block; margin: 0 0 1.6rem; background: var(--white); }
+  .cmt-photo a { display: block; line-height: 0; }
+  .cmt-photo img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: contain; margin: 0 auto; }
+  .cmt-photo span { display: block; padding: 2.4rem 1rem; text-align: center; color: var(--muted); font-size: 15px; }
+  .cmt-dialog h3 { font-family: var(--display); font-weight: 500; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.03em; margin: 1.6rem 0 0.5rem; color: var(--blue); }
+  .cmt-dialog p { color: #3E4D63; margin: 0 0 0.9rem; }
+  .cmt-dialog ul { margin: 0; padding-left: 1.2rem; color: #3E4D63; }
+  .cmt-dialog li { margin-bottom: 0.5rem; }
+  .cmt-title { font-size: clamp(2rem, 5vw, 2.8rem); }
+
+  /* ===== Opening screen ===== */
+  .intro { display: none; position: fixed; inset: 0; z-index: 200; background: #0B192C; color: var(--text); align-items: center; justify-content: center; overflow: hidden; }
+  html.intro-on .intro { display: flex; }
+  html.intro-on body { overflow: hidden; }
+  .intro::before { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side at 50% 46%, rgba(47, 111, 191, 0.38), transparent 70%); }
+  .intro-ring { position: absolute; left: 50%; top: 46%; width: min(86vmin, 640px); aspect-ratio: 1; margin: -43vmin 0 0 -43vmin; border-radius: 50%; border: 1px solid rgba(127, 178, 234, 0.28); border-top-color: var(--sky); animation: spin 14s linear infinite; }
+  .intro-ring.r2 { width: min(116vmin, 860px); height: min(116vmin, 860px); margin: -58vmin 0 0 -58vmin; border: 1px dashed rgba(127, 178, 234, 0.22); animation-duration: 26s; animation-direction: reverse; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .intro-core { position: relative; text-align: center; padding: 0 1.5rem; display: flex; flex-direction: column; align-items: center; }
+  .intro-plate { opacity: 0; transform: scale(0.92); animation: rise 0.6s cubic-bezier(.2,.7,.2,1) 0.05s forwards; }
+  .intro-plate img { width: min(62vw, 360px); height: auto; display: block; filter: drop-shadow(0 0 40px rgba(127, 178, 234, 0.35)); }
+  .intro-kicker { margin: 1.8rem 0 0.4rem; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sky); opacity: 0; animation: fade 0.4s ease 0.3s forwards; }
+  .intro-title { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1; text-transform: uppercase; color: var(--white); opacity: 0; animation: fade 0.5s ease 0.4s forwards; }
+  .intro-tag { margin: 0.7rem 0 1.8rem; font-size: 1.1rem; color: var(--soft); opacity: 0; animation: fade 0.5s ease 0.55s forwards; }
+  .intro-bar { width: min(260px, 62vw); height: 2px; background: rgba(127, 178, 234, 0.2); overflow: hidden; }
+  .intro-bar span { display: block; height: 100%; width: 0; background: var(--sky); animation: load 1.3s linear 0.1s forwards; }
+  .intro.leaving { animation: lift 0.6s cubic-bezier(.7,0,.2,1) forwards; }
+  @keyframes rise { to { opacity: 1; transform: scale(1); } }
+  @keyframes fade { to { opacity: 1; } }
+  @keyframes load { to { width: 100%; } }
+  @keyframes lift { to { transform: translateY(-100%); } }
+
+  /* ===== Responsive ===== */
+  @media (min-width: 1800px) {
+    html { font-size: 112.5%; }
+    .wrap { width: min(1320px, 90%); }
+  }
+  @media (max-width: 960px) {
+    .menu-toggle { display: inline-flex; }
+    .topbar ul { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--navy-deep); padding: 0.4rem 0 0.9rem; }
+    .topbar.open ul { display: flex; }
+    .topbar ul li { border-bottom: 1px solid var(--hair); }
+    .topbar ul a { display: block; padding: 0.95rem 1.3rem; font-size: 16px; opacity: 1; }
+    .topbar ul .reg { margin: 0.7rem 1.3rem; text-align: center; display: block; padding: 0.8rem; }
+    .hero-grid, .split, .founder, .venue { grid-template-columns: 1fr; gap: 3.2rem; }
+    .hero { padding: 70px 0 90px; }
+    .hero-art { max-width: 440px; width: 100%; margin: 0 auto; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .terms { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    section { padding: 84px 0; }
+    .topbar-inner { height: 70px; }
+    .brand img { height: 42px; }
+    .hero h1 { font-size: clamp(3rem, 13vw, 4.2rem); }
+    .hero .sub { font-size: 1.05rem; margin-bottom: 1.8rem; }
+    .facts div { grid-template-columns: 5rem 1fr; gap: 0.6rem; }
+    .facts dd { font-size: 15.5px; }
+    .countdown { gap: 1.4rem; }
+    .countdown b { font-size: 2.4rem; }
+    .actions { flex-direction: column; align-items: stretch; gap: 1.1rem; }
+    .actions .btn { text-align: center; }
+    .btn-outline { text-align: center; }
+    .stamp { top: -22px; right: 0; font-size: 1rem; }
+    h2 { font-size: clamp(2.1rem, 9vw, 2.7rem); }
+    .lede { font-size: 1rem; margin-bottom: 2.2rem; }
+    .figs { gap: 1.6rem 1.2rem; }
+    .fig b { font-size: 2.6rem; }
+    .steps { grid-template-columns: 1fr; gap: 1.8rem; }
+    .gallery { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .founder-photo img { transform: none; }
+    .dates { grid-template-columns: 1fr; gap: 2.4rem; }
+    .date-block .num { font-size: 6rem; }
+    .committee { padding: 1.1rem 0; }
+    .committee h3 { font-size: 1.3rem; }
+    .committee .code { white-space: normal; text-align: right; }
+    .venue { gap: 2.4rem; }
+    .band { flex-direction: column; align-items: flex-start; }
+    .band .btn { width: 100%; text-align: center; }
+    footer .wrap { flex-direction: column; }
+    .cmt-inner { padding: 1.5rem; }
+    .bg-mandala { opacity: 0.12; width: 160vw; }
+    .bg-waves { height: 80px; }
+    .ticker-track { font-size: 0.95rem; }
+  }
+  @media (max-width: 480px) {
+    .gallery { grid-template-columns: 1fr; }
+    .countdown { justify-content: space-between; }
+    .countdown b { font-size: 2.1rem; }
+    .figs { grid-template-columns: 1fr 1fr; }
+  }
+  @media (hover: none) {
+    .committee:hover { padding-left: 0; }
+    .committee:hover h3 { color: var(--paper); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+    .intro-plate, .intro-kicker, .intro-title, .intro-tag { opacity: 1; transform: none; }
+    .intro-bar span { width: 100%; }
+  }
+
+
+  /* Founder photo: normal framing */
+  .founder-photo img { transform: none; object-position: center 20%; }
+
+  /* Committees: a calmer panel so the section stands apart from the background */
+  #committees { background: rgba(11, 25, 44, 0.62); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+  #committees::before { display: none; }
+  #committees .committee-list { border-top: none; display: grid; gap: 10px; }
+  #committees .committee { margin: 0; padding: 1.5rem 1.6rem; background: rgba(127, 178, 234, 0.06); border: 1px solid rgba(127, 178, 234, 0.16); }
+  #committees .committee:hover { padding-left: 1.6rem; background: rgba(127, 178, 234, 0.14); }
+  #committees .lede { margin-bottom: 2.6rem; }
+  @media (max-width: 760px) {
+    #committees .committee { padding: 1.2rem 1.1rem; }
+    #committees .committee .code { white-space: normal; }
+  }
+
+  /* ===== Logo presentation: original logo on a clean white plate everywhere except the opening screen ===== */
+  .brand img { background: #FFFFFF; padding: 5px 14px; height: 52px; width: auto; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+  .hero-art { filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.4)); }
+  .hero-logo { background: #FFFFFF; padding: 2.4rem 2.2rem; clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
+  .hero-logo::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(31, 78, 140, 0.25); pointer-events: none; }
+  .hero-logo img { position: relative; z-index: 1; filter: none; width: 100%; height: auto; }
+  .stamp { top: -20px; right: -10px; background: var(--navy-deep); border: 2px solid var(--sky); padding: 0.4rem 0.95rem; box-shadow: 0 10px 24px rgba(0,0,0,0.35); transform: rotate(6deg); letter-spacing: 0.08em; }
+  footer img { background: #FFFFFF; padding: 5px 14px; height: 56px; width: auto; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+  @media (max-width: 760px) {
+    .brand img { height: 42px; padding: 4px 11px; }
+    .hero-logo { padding: 1.8rem 1.5rem; }
+    .stamp { right: 0; top: -16px; }
+  }
+  /* Intro: transparent logo, no plate */
+  .intro-plate img { background: transparent; padding: 0; clip-path: none; filter: drop-shadow(0 0 40px rgba(127, 178, 234, 0.35)); }
+
+  /* Top menu: solid navy bar again, as before */
+  .topbar { background: var(--navy-deep); border-bottom: 1px solid var(--line-dark); }
+  .topbar-inner { height: 72px; }
+</style>
+</head>
+<body>
+<div class="intro" id="intro" aria-label="Welcome to Y20 Vision Summit 2.0">
+  <div class="intro-ring" aria-hidden="true"></div>
+  <div class="intro-ring r2" aria-hidden="true"></div>
+  <div class="intro-core">
+    <div class="intro-plate"><img src="logo-intro.png" alt="Y20 Vision Summit logo"></div>
+    <p class="intro-kicker">Model United Nations · Dewas</p>
+    <h1 class="intro-title">Y20 Vision Summit 2.0</h1>
+    <p class="intro-tag">Uniting circuits, forging minds.</p>
+    <div class="intro-bar" aria-hidden="true"><span></span></div>
+  </div>
+</div>
+<div class="bg-sky" id="bg-sky" aria-hidden="true"></div>
+<div class="bg-stars" aria-hidden="true"></div>
+<div class="bg-mandala" aria-hidden="true"><svg viewBox='-300 -300 600 600' xmlns='http://www.w3.org/2000/svg' fill='none' stroke='#7FB2EA' stroke-width='1.2'><ellipse cx='0' cy='-150' rx='44' ry='118' transform='rotate(0)' /><ellipse cx='0' cy='-150' rx='44' ry='118' transform='rotate(22)' /><ellipse cx='0' cy='-150' rx='44' ry='118' transform='rotate(44)' /><ellipse cx='0' cy='-150' rx='44' ry='118' transform='rotate(66)' /><ellipse cx='0' cy='-150' rx='44' ry='118' transform='rotate(88)' /><ellipse cx='0' cy='-150' rx='44' ry='118' transform='rotate(110)' /><ellipse cx='0' cy='-150' rx='44' ry='118' transform='rotate(132)' /><ellipse cx='0' cy='-150' rx='44' ry='118' transform='rotate(154)' /><ellipse cx='0' cy='-150' rx='44' ry='118' transform='rotate(176)' /><ellipse cx='0' cy='-150' rx='44' ry='118' transform='rotate(198)' /><ellipse cx='0' cy='-150' rx='44' ry='118' transform='rotate(220)' /><ellipse cx='0' cy='-150' rx='44' ry='118' transform='rotate(242)' /><ellipse cx='0' cy='-150' rx='44' ry='118' transform='rotate(264)' /><ellipse cx='0' cy='-150' rx='44' ry='118' transform='rotate(286)' /><ellipse cx='0' cy='-150' rx='44' ry='118' transform='rotate(308)' /><ellipse cx='0' cy='-150' rx='44' ry='118' transform='rotate(330)' /><ellipse cx='0' cy='-150' rx='44' ry='118' transform='rotate(352)' /><circle r='270' stroke-opacity='0.5'/><circle r='228' stroke-dasharray='3 9'/><circle r='176'/><circle r='124' stroke-opacity='0.6'/><circle r='60'/><circle cx='260.0' cy='0.0' r='3' fill='#7FB2EA' stroke='none'/><circle cx='256.1' cy='45.1' r='3' fill='#7FB2EA' stroke='none'/><circle cx='244.3' cy='88.9' r='3' fill='#7FB2EA' stroke='none'/><circle cx='225.2' cy='130.0' r='3' fill='#7FB2EA' stroke='none'/><circle cx='199.2' cy='167.1' r='3' fill='#7FB2EA' stroke='none'/><circle cx='167.1' cy='199.2' r='3' fill='#7FB2EA' stroke='none'/><circle cx='130.0' cy='225.2' r='3' fill='#7FB2EA' stroke='none'/><circle cx='88.9' cy='244.3' r='3' fill='#7FB2EA' stroke='none'/><circle cx='45.1' cy='256.1' r='3' fill='#7FB2EA' stroke='none'/><circle cx='0.0' cy='260.0' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-45.1' cy='256.1' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-88.9' cy='244.3' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-130.0' cy='225.2' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-167.1' cy='199.2' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-199.2' cy='167.1' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-225.2' cy='130.0' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-244.3' cy='88.9' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-256.1' cy='45.1' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-260.0' cy='0.0' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-256.1' cy='-45.1' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-244.3' cy='-88.9' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-225.2' cy='-130.0' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-199.2' cy='-167.1' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-167.1' cy='-199.2' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-130.0' cy='-225.2' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-88.9' cy='-244.3' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-45.1' cy='-256.1' r='3' fill='#7FB2EA' stroke='none'/><circle cx='-0.0' cy='-260.0' r='3' fill='#7FB2EA' stroke='none'/><circle cx='45.1' cy='-256.1' r='3' fill='#7FB2EA' stroke='none'/><circle cx='88.9' cy='-244.3' r='3' fill='#7FB2EA' stroke='none'/><circle cx='130.0' cy='-225.2' r='3' fill='#7FB2EA' stroke='none'/><circle cx='167.1' cy='-199.2' r='3' fill='#7FB2EA' stroke='none'/><circle cx='199.2' cy='-167.1' r='3' fill='#7FB2EA' stroke='none'/><circle cx='225.2' cy='-130.0' r='3' fill='#7FB2EA' stroke='none'/><circle cx='244.3' cy='-88.9' r='3' fill='#7FB2EA' stroke='none'/><circle cx='256.1' cy='-45.1' r='3' fill='#7FB2EA' stroke='none'/></svg></div>
+<div class="bg-boteh" aria-hidden="true"></div>
+<div class="bg-waves" aria-hidden="true"><svg viewBox='0 0 1440 130' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'><path d='M0,60 C120,20 240,100 360,60 C480,20 600,100 720,60 C840,20 960,100 1080,60 C1200,20 1320,100 1440,60 L1440,130 L0,130 Z' fill='#7FB2EA'/><path d='M0,90 C150,50 300,120 450,90 C600,60 750,120 900,90 C1050,60 1200,120 1350,90 L1440,95 L1440,130 L0,130 Z' fill='#1F4E8C' fill-opacity='0.7'/></svg></div>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="Y20 Vision Summit home"><img src="logo.jpeg" alt="Y20 Vision Summit logo"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul id="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#what-is-mun">What is MUN</a></li>
+      <li><a href="#committees">Committees</a></li>
+      <li><a href="#venue">Venue</a></li>
+      <li><a href="#founder">Founder</a></li>
+      <li><a class="reg" href="https://docs.google.com/forms/d/e/1FAIpQLSeU5bvOxGjw3gfZ1viMblnNMml7zWb0RcPBq38w7P3Ox7f-BA/viewform?usp=sharing&ouid=101404200005036617530" target="_blank" rel="noopener noreferrer">Register</a></li>
+    </ul>
+  </div>
+</header>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Y20 Vision<span>Summit 2.0</span></h1>
+      <p class="sub">Uniting circuits, forging minds.</p>
+      <dl class="facts">
+        <div><dt>Dates</dt><dd>17–18 April 2027</dd></div>
+        <div><dt>Venue</dt><dd>Central India Academy, Dewas</dd></div>
+        <div><dt>Format</dt><dd>Model United Nations</dd></div>
+      </dl>
+      <div class="countdown" aria-label="Time until the summit">
+        <div><b id="d">--</b><small>Days</small></div>
+        <div><b id="h">--</b><small>Hours</small></div>
+        <div><b id="m">--</b><small>Minutes</small></div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-light" href="https://docs.google.com/forms/d/e/1FAIpQLSeU5bvOxGjw3gfZ1viMblnNMml7zWb0RcPBq38w7P3Ox7f-BA/viewform?usp=sharing&ouid=101404200005036617530" target="_blank" rel="noopener noreferrer">Register as a delegate</a>
+        <a class="btn btn-outline" href="#committees">View committees</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <span class="stamp">Edition 2.0</span>
+      <div class="hero-logo">
+        <img src="logo.jpeg" alt="Y20 Vision Summit logo, a shield with a globe and torch">
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Uniting circuits, forging minds</span><span>Dewas</span><span>17–18 April 2027</span><span>Model United Nations</span><span>Central India Academy</span>
+    <span>Uniting circuits, forging minds</span><span>Dewas</span><span>17–18 April 2027</span><span>Model United Nations</span><span>Central India Academy</span>
+  </div>
+</div>
+
+<main>
+  <section id="about">
+    <div class="wrap split">
+      <div>
+        <h2>About the summit</h2>
+        <p>Established in December 2025 in Dewas, Madhya Pradesh, Y20 Vision Summit is a youth-led series of conferences that marked the beginning of the first-ever Model United Nations and Youth Parliament (MUN &amp; YP) initiative in Dewas.</p>
+        <p>Started by the youth, for the youth of Dewas, Y20 aims to foster leadership, diplomacy, critical thinking and meaningful dialogue. Aligned with the vision of Viksit Bharat 2047, it aspires to nurture an informed, empowered and responsible generation of future leaders.</p>
+      </div>
+      <div class="figs">
+        <div class="fig"><b>180+</b><span>Delegates at the first edition</span></div>
+        <div class="fig"><b>2</b><span>Days at the first edition</span></div>
+        <div class="fig"><b>2025</b><span>Year established in Dewas</span></div>
+        <div class="fig"><b>1st</b><span>Model UN held in Dewas</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="what-is-mun" class="dark">
+    <div class="wrap">
+      <h2>What is a Model UN?</h2>
+      <p class="lede">Model United Nations (MUN) is a simulation of the United Nations. Students take on the role of a country or organisation, research its position, and work with other delegates to solve real-world problems. It builds research, public speaking, diplomacy and leadership skills, and you don’t need any experience to join.</p>
+      <ol class="steps">
+        <li><h3>Pick a role</h3><p>Each delegate represents a country or organisation and argues from its point of view, even when they personally see things differently.</p></li>
+        <li><h3>Do the research</h3><p>Before the event, delegates study their country’s policies, history and interests, so every argument is grounded in facts.</p></li>
+        <li><h3>Debate and negotiate</h3><p>In committee, delegates speak in turn, build alliances, and push for their priorities on the topic at hand.</p></li>
+        <li><h3>Write and vote</h3><p>Groups draft a resolution with practical solutions. The committee debates it, votes, and the strongest proposals move forward.</p></li>
+      </ol>
+      <h3 class="terms-title">Terms you’ll hear</h3>
+      <dl class="terms">
+        <div><dt>Delegate</dt><dd>A student who represents a country or group in a committee.</dd></div>
+        <div><dt>Committee</dt><dd>A body that debates one topic, like a UN council or assembly.</dd></div>
+        <div><dt>Placard</dt><dd>The name card delegates raise to speak or to vote.</dd></div>
+        <div><dt>Motion</dt><dd>A formal request to change the agenda, start debate, or move to a vote.</dd></div>
+        <div><dt>Resolution</dt><dd>The written proposal the committee debates and votes on.</dd></div>
+        <div><dt>Crisis committee</dt><dd>A fast-moving committee where delegates respond to events as they unfold.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="first-edition">
+    <div class="wrap split">
+      <div>
+        <h2>The first edition</h2>
+        <p class="lede" style="color:var(--ink);font-size:1.15rem">Held on 4–5 April 2026 at Central India Academy, Dewas, the inaugural Y20 Vision Summit hosted the first-ever Model United Nations in Dewas.</p>
+        <p>Bringing together students across committees, the summit created a platform for parliamentary proceedings, international diplomacy, policy deliberations and collaborative problem-solving.</p>
+        <p>The summit was honoured by Shri Manoj Choudhary, MLA (Dewas–Hatpipliya) and Board of Director, Y20 Vision Summit, as Chief Guest, alongside Shri Aadesh Kumar Jain, District Judge, as a distinguished guest.</p>
+      </div>
+      <div class="figs" style="grid-template-columns:1fr">
+        <div class="fig"><b>180+</b><span>Delegates</span></div>
+        <div class="fig"><b>2</b><span>Days</span></div>
+        <div class="fig"><b>3</b><span>Cities represented: Dewas, Indore and Ujjain</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chapter" class="dark">
+    <div class="wrap">
+      <h2>The first chapter in pictures</h2>
+      <p class="lede">Moments from the first Y20 Vision Summit at Central India Academy, Dewas.</p>
+      <div class="gallery">
+        <img src="gallery-1.jpg" alt="Delegates walking through the venue corridor, holding their name placards and cheering" loading="lazy">
+        <img src="gallery-2.jpg" alt="Chief Guest and guests standing in the auditorium with delegates behind them" loading="lazy">
+        <img src="gallery-3.jpg" alt="Close-up of the IPL Auction 2008 gavel on a blue table" loading="lazy">
+        <img src="gallery-4.jpg" alt="Delegates seated in the committee hall" loading="lazy">
+        <img src="gallery-5.jpg" alt="Delegates working at their desks during a committee session" loading="lazy">
+        <img src="gallery-6.jpg" alt="Delegates in a classroom session with country placards on the desks" loading="lazy">
+        <img src="gallery-7.jpg" alt="Chief Guest presenting a commemorative plaque to a student organiser on stage" loading="lazy">
+        <img src="gallery-8.jpg" alt="Organisers and delegates celebrating on stage with sparklers" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="founder">
+    <div class="wrap founder">
+      <figure class="founder-photo">
+        <img src="founder-2.jpeg" alt="Priyanshu Songara, Founder President of Y20 Vision Summit">
+      </figure>
+      <div>
+        <h2>Priyanshu Songara</h2>
+        <p class="role">Founder President, Y20 Vision Summit</p>
+        <p>Priyanshu Songara is a national-level debater and orator from Dewas, Madhya Pradesh, with a strong background in diplomacy, parliamentary affairs, and public speaking.</p>
+        <p>With experience across many MUN conferences pan India, he has served as a delegate, Executive Board member, organiser, and founder. Guided by his belief that the aim is not merely to win, but to learn, lead, and create an impact, he has consistently worked towards making Model United Nations and public speaking more accessible to students.</p>
+        <p>He is recognised for pioneering the Model United Nations culture in Dewas, bringing the city’s first MUN platform to life and creating opportunities for students to experience diplomacy, debate, and leadership beyond traditional classrooms.</p>
+        <p>Having trained and mentored students through public-speaking workshops and initiatives, Priyanshu is committed to nurturing confident speakers, critical thinkers, and responsible leaders.</p>
+        <p>As the Founder President of Y20 Vision Summit, he established a youth-led platform with the vision of bringing together young minds, fostering meaningful dialogue, and empowering the next generation to contribute towards Viksit Bharat 2047.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="dates" class="dark">
+    <div class="wrap">
+      <h2>Two days in April 2027</h2>
+      <p class="lede">Mark your calendar for the summit in Dewas.</p>
+      <div class="dates">
+        <div class="date-block">
+          <div class="num">17</div>
+          <div class="month">April 2027</div>
+          <p>Day one of the summit.</p>
+        </div>
+        <div class="date-block">
+          <div class="num">18</div>
+          <div class="month">April 2027</div>
+          <p>Day two of the summit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="committees">
+    <div class="wrap">
+      <h2>Committees</h2>
+      <p class="lede">Committees and agendas for this edition. Select a committee to see its full details.</p>
+      <ul class="committee-list">
+        <li class="committee" tabindex="0" role="button" data-committee="mmc"><h3>Marvel Multiversal Council (MMC)</h3><span class="code">Crisis, multiverse</span></li>
+        <li class="committee" tabindex="0" role="button" data-committee="ipl-auction-2008"><h3>IPL Auction 2008</h3><span class="code">Auction, strategy</span></li>
+        <li class="committee" tabindex="0" role="button" data-committee="lok-sabha"><h3>Lok Sabha</h3><span class="code">Parliament, equity</span></li>
+        <li class="committee" tabindex="0" role="button" data-committee="uncsw"><h3>UNCSW</h3><span class="code">Gender, justice</span></li>
+        <li class="committee" tabindex="0" role="button" data-committee="aippm"><h3>AIPPM</h3><span class="code">Elections, reform</span></li>
+        <li class="committee" tabindex="0" role="button" data-committee="ip"><h3>IP</h3><span class="code">Ethics, truth</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="venue" class="dark">
+    <div class="wrap venue">
+      <div>
+        <h2>Central India Academy</h2>
+        <p class="place">Dewas, Madhya Pradesh</p>
+        <p class="muted">Sessions run across both days, 17 and 18 April 2027. Full schedule and arrival details will be shared with registered delegates.</p>
+      </div>
+      <figure style="margin:0">
+        <img src="venue.webp" alt="Central India Academy building in Dewas with its circular logo sign" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="band-section" id="join">
+    <div class="wrap band">
+      <div>
+        <h2>Join the secretariat</h2>
+        <p>Secretariat applications are open. Help run the summit behind the scenes.</p>
+      </div>
+      <a class="btn btn-light" href="https://forms.gle/1idTLepfXQ3Ne43q7" target="_blank" rel="noopener noreferrer">Apply for the secretariat</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="logo.jpeg" alt="Y20 Vision Summit logo">
+      <div>Y20 Vision Summit 2.0, Dewas</div>
+    </div>
+    <div class="links">
+      <a href="tel:+919111902128">Call +91 9111902128</a>
+      <a href="mailto:Y20visionsummit@gmail.com">Email Y20visionsummit@gmail.com</a>
+      <a href="https://www.instagram.com/y20visionsummit/" target="_blank" rel="noopener noreferrer">Instagram @y20visionsummit</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="cmt-dialog" class="cmt-dialog" aria-labelledby="cmt-title">
+  <div class="cmt-inner">
+    <button class="cmt-close" type="button" aria-label="Close">&times;</button>
+    <div id="cmt-body"></div>
+  </div>
+</dialog>
+
+<script>
+  (function () {
+    var topbar = document.getElementById("topbar");
+    var btn = document.querySelector(".menu-toggle");
+    btn.addEventListener("click", function () {
+      var open = topbar.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+    document.querySelectorAll("#navlinks a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        topbar.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-label", "Open menu");
+      });
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var sky = document.getElementById("bg-sky");
+    // Night sky -> ocean blue -> deep navy, interpolated as the visitor scrolls
+    var stops = [
+      { p: 0.00, c: [4, 10, 22] },
+      { p: 0.35, c: [14, 40, 80] },
+      { p: 0.70, c: [31, 78, 140] },
+      { p: 1.00, c: [11, 25, 44] }
+    ];
+    function colorAt(p) {
+      for (var i = 0; i < stops.length - 1; i++) {
+        var a = stops[i], b = stops[i + 1];
+        if (p <= b.p) {
+          var t = (p - a.p) / (b.p - a.p);
+          var c = [0, 1, 2].map(function (k) { return Math.round(a.c[k] + (b.c[k] - a.c[k]) * t); });
+          return "rgb(" + c.join(",") + ")";
+        }
+      }
+      var last = stops[stops.length - 1].c;
+      return "rgb(" + last.join(",") + ")";
+    }
+    var ticking = false;
+    function update() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? window.scrollY / max : 0;
+      p = Math.min(1, Math.max(0, p));
+      root.style.setProperty("--p", p.toFixed(4));
+      sky.style.background = "linear-gradient(180deg, " + colorAt(p) + " 0%, " + colorAt(Math.min(1, p + 0.3)) + " 55%, " + colorAt(Math.min(1, p + 0.6)) + " 100%)";
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  })();
+</script>
+<script>
+  (function () {
+    var target = new Date("2027-04-17T09:00:00+05:30").getTime();
+    var d = document.getElementById("d"), h = document.getElementById("h"), m = document.getElementById("m");
+    function tick() {
+      var diff = Math.max(0, target - Date.now());
+      d.textContent = Math.floor(diff / 86400000);
+      h.textContent = Math.floor(diff / 3600000) % 24;
+      m.textContent = Math.floor(diff / 60000) % 60;
+    }
+    tick();
+    setInterval(tick, 30000);
+  })();
+</script>
+<script>
+  (function () {
+    var COMMITTEES = {
+      "lok-sabha": {
+        title: "Lok Sabha",
+        kicker: "Real body: lower house of the Parliament of India",
+        photo: "committee-lok-sabha.jpg",
+        about: "The Lok Sabha, or House of the People, is the lower house of India’s Parliament. Its members are elected directly by the people through universal adult suffrage, and the house is presided over by the Speaker.",
+        facts: [
+          "543 members are elected from constituencies across India, and up to two members can be nominated.",
+          "Members serve a five-year term unless the house is dissolved earlier.",
+          "The house meets at Sansad Bhavan in New Delhi.",
+          "The government must keep the confidence of the Lok Sabha to remain in office."
+        ],
+        agenda: "Deliberation on India’s reservation framework, with special emphasis on caste-based discrimination, equity in higher education and the pursuit of social justice."
+      },
+      "uncsw": {
+        title: "UNCSW",
+        kicker: "Real body: UN Commission on the Status of Women",
+        photo: "committee-uncsw.jpg",
+        about: "The Commission on the Status of Women is a functional commission of the UN Economic and Social Council (ECOSOC). It is dedicated to promoting gender equality and the empowerment of women around the world.",
+        facts: [
+          "Established in 1946, making it one of the oldest UN bodies focused on women’s rights.",
+          "Made up of member states elected by ECOSOC.",
+          "Meets every year, usually in March, at UN Headquarters in New York.",
+          "Each annual session produces agreed conclusions on a priority theme."
+        ],
+        agenda: "Confronting systemic gender-based exploitation and institutional failures to protect women and girls, with special emphasis on accountability in high-profile abuse cases and women’s rights in Afghanistan."
+      },
+      "ipl-auction-2008": {
+        title: "IPL Auction 2008",
+        kicker: "Fictional simulation · Y20 exclusive",
+        photo: "committee-ipl.jpg",
+        about: "A simulation of the player auction that launched the Indian Premier League (IPL) in 2008. Teams were formed around franchises, and each franchise bid for players to build a squad.",
+        facts: [
+          "Delegates act as franchise owners with a limited budget.",
+          "Teams must plan a balanced squad while outbidding rivals.",
+          "Strategy matters as much as money, since the best players go quickly."
+        ],
+        agenda: "Simulating the landmark IPL 2008 player auction through franchise formation, strategic acquisitions and competitive bidding."
+      },
+      "mmc": {
+        title: "Marvel Multiversal Council (MMC)",
+        kicker: "Fictional committee · Crisis committee",
+        photo: "committee-marvel.jpg",
+        about: "A fictional crisis committee set across the multiverse. Delegates represent factions, heroes and power blocs as they respond to threats that cross every reality.",
+        facts: [
+          "Crisis committees move fast, with new events changing the situation during the session.",
+          "Delegates must balance security, sovereignty and the ethics of changing time itself.",
+          "Every decision can open a new path or close one, so think ahead."
+        ],
+        agenda: "A fictional crisis committee set across the multiverse, where delegates negotiate threats that cross every reality."
+      },
+      "aippm": {
+        title: "AIPPM",
+        kicker: "All India Political Parties Meet",
+        photo: "committee-aippm.jpg",
+        about: "The All India Political Parties Meet is a committee where delegates take on the roles of political parties and work through the rules that shape how India votes and how its constituencies are drawn.",
+        facts: [
+          "Delegates represent political parties and negotiate positions on electoral reform.",
+          "The committee examines parliamentary delimitation, the process of drawing constituency boundaries.",
+          "Discussions focus on democratic accountability, electoral integrity and the autonomy of election institutions.",
+          "Parties must balance their own interests against the wider health of the democratic process."
+        ],
+        agenda: "Examining parliamentary delimitation and comprehensive electoral reform in India, with special emphasis on democratic accountability, electoral integrity and institutional autonomy."
+      },
+      "ip": {
+        title: "IP",
+        kicker: "International Press",
+        photo: "committee-ip.jpg",
+        about: "The International Press committee puts delegates in the role of journalists, editors and media houses covering events from around the world.",
+        facts: [
+          "Delegates work as reporters, editors and publishers, deciding which stories reach the public.",
+          "Every story must be checked for accuracy before it is printed or broadcast.",
+          "Press freedom has to be weighed against responsibility, privacy and the duty to avoid harm.",
+          "The committee explores how the press can uncover power while staying ethical."
+        ],
+        agenda: "Chronicles of Power: unveiling truth, ethics, and the stories that shape our world."
+      }
+    };
+
+    var dialog = document.getElementById("cmt-dialog");
+    var body = document.getElementById("cmt-body");
+
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text) e.textContent = text;
+      return e;
+    }
+
+    function render(c) {
+      body.replaceChildren();
+      body.appendChild(el("p", "cmt-kicker", c.kicker));
+      var h = el("h2", "cmt-title", c.title);
+      h.id = "cmt-title";
+      body.appendChild(h);
+
+      var photo = el("div", "cmt-photo");
+      if (c.photo) {
+        var link = el("a");
+        link.href = c.photo;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", c.title + " photo, open full size");
+        var img = el("img");
+        img.src = c.photo;
+        img.alt = c.title + " photo";
+        img.loading = "eager";
+        img.onerror = function () {
+          photo.replaceChildren(el("span", "", "Photo unavailable"));
+        };
+        link.appendChild(img);
+        photo.appendChild(link);
+      } else {
+        photo.appendChild(el("span", "", "Photo coming soon"));
+      }
+      body.appendChild(photo);
+
+      if (c.about) {
+        body.appendChild(el("p", "", c.about));
+      }
+      if (c.facts && c.facts.length) {
+        body.appendChild(el("h3", "", "Key facts"));
+        var ul = el("ul");
+        c.facts.forEach(function (f) { ul.appendChild(el("li", "", f)); });
+        body.appendChild(ul);
+      }
+      body.appendChild(el("h3", "", "Your agenda at Y20"));
+      body.appendChild(el("p", "", c.agenda));
+    }
+
+    function openCommittee(id) {
+      var c = COMMITTEES[id];
+      if (!c) return;
+      render(c);
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+      dialog.querySelector(".cmt-close").focus();
+    }
+
+    document.querySelectorAll(".committee-list li[data-committee]").forEach(function (li) {
+      li.addEventListener("click", function () { openCommittee(li.dataset.committee); });
+      li.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openCommittee(li.dataset.committee);
+        }
+      });
+    });
+
+    dialog.querySelector(".cmt-close").addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("click", function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+  })();
+</script>
+<script>
+  (function () {
+    var intro = document.getElementById("intro");
+    if (!intro) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var done = false;
+    function close() {
+      if (done) return;
+      done = true;
+      try { sessionStorage.setItem("y20-intro-seen", "1"); } catch (e) {}
+      intro.classList.add("leaving");
+      setTimeout(function () {
+        document.documentElement.classList.remove("intro-on");
+        document.body.style.overflow = "";
+        intro.remove();
+      }, reduce ? 0 : 600);
+    }
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    setTimeout(close, reduce ? 200 : 1700);
+  })();
+</script>
+</body>
+</html>
